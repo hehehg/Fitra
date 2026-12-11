@@ -33,7 +33,10 @@ jobs:
           sed -i 's|android:label="[^"]*"|android:label="فطرة"|' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
       - name: Apply app icon
-        run: dart run flutter_launcher_icons -f flutter_launcher_icons-android.yaml
+        shell: bash
+        run: |
+          rm -f flutter_launcher_icons-*.yaml
+          dart run flutter_launcher_icons -f icon_configs/android.yaml
       - name: Build APK
         run: flutter build apk --release --dart-define=FIREBASE_PROJECT_ID=$FIREBASE_PROJECT_ID --dart-define=FIREBASE_API_KEY=$FIREBASE_API_KEY
       - run: mv build/app/outputs/flutter-apk/app-release.apk Fitra-Android.apk
@@ -57,7 +60,10 @@ jobs:
           rm -rf test
       - run: flutter pub get
       - name: Apply app icon
-        run: dart run flutter_launcher_icons -f flutter_launcher_icons-windows.yaml
+        shell: bash
+        run: |
+          rm -f flutter_launcher_icons-*.yaml
+          dart run flutter_launcher_icons -f icon_configs/windows.yaml
       - name: Build Windows
         shell: bash
         run: flutter build windows --release --dart-define=FIREBASE_PROJECT_ID=$FIREBASE_PROJECT_ID --dart-define=FIREBASE_API_KEY=$FIREBASE_API_KEY
@@ -85,7 +91,10 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName فطرة" ios/Runner/Info.plist || true
       - run: flutter pub get
       - name: Apply app icon
-        run: dart run flutter_launcher_icons -f flutter_launcher_icons-ios.yaml
+        shell: bash
+        run: |
+          rm -f flutter_launcher_icons-*.yaml
+          dart run flutter_launcher_icons -f icon_configs/ios.yaml
       - name: Build iOS (unsigned)
         run: flutter build ios --release --no-codesign --dart-define=FIREBASE_PROJECT_ID=$FIREBASE_PROJECT_ID --dart-define=FIREBASE_API_KEY=$FIREBASE_API_KEY
       - name: Package IPA
